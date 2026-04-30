@@ -12,4 +12,6 @@ tiktoken>=0.8.0
 streamlit>=1.40.0
 streamlit-chat>=0.1.1
 watchdog>=6.0.0
+opentelemetry-proto>=1.30.0
+opentelemetry-exporter-otlp-proto-grpc>=1.30.0
 
