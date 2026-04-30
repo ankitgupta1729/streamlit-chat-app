@@ -1,3 +1,7 @@
+__import__('pysqlite3')
+import sys
+import streamlit as st
+sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
 from langchain_classic.chains import create_retrieval_chain, create_history_aware_retriever
 from langchain_community.document_loaders import TextLoader
 from langchain_openai import ChatOpenAI
@@ -17,7 +21,7 @@ logging.getLogger("langchain_text_splitters.base").setLevel(logging.ERROR)
 
 load_dotenv()
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 chat_history = []
 
 
@@ -53,7 +57,7 @@ qa_prompt = ChatPromptTemplate.from_messages(
 documents = TextLoader("./docs/faq.txt").load()
 text_splitter = CharacterTextSplitter(chunk_size=100, chunk_overlap=0, separator="\n")
 splits = text_splitter.split_documents(documents)
-db = Chroma.from_documents(documents, OpenAIEmbeddings())
+db = Chroma.from_documents(documents, OpenAIEmbeddings(api_key=st.secrets["OPENAI_API_KEY"]))
 retriever = db.as_retriever()
 
 # Retrieve chat history
